@@ -84,34 +84,66 @@
         {% csrf_token %}
 
         <label>Marca:</label>
-        <input type="text" name="marca" required />
+        <input type="text" name="marca" maxlength="20" required />
 
         <label>Modelo:</label>
-        <input type="text" name="modelo" required />
+        <input type="text" name="modelo" maxlength="20" required />
 
         <label>Año:</label>
-        <input type="number" name="anio" required />
+        <input
+          type="text"
+          name="anio"
+          inputmode="numeric"
+          maxlength="4"
+          pattern="[0-9]{4}"
+          title="Ingrese un año de 4 números"
+          required
+        />
 
         <label>Precio:</label>
-        <input type="number" name="precio" required />
+        <input
+          type="text"
+          name="precio"
+          inputmode="numeric"
+          maxlength="12"
+          pattern="[0-9]{1,12}"
+          title="Ingrese un precio de máximo 12 números"
+          required
+        />
 
         <label>Kilometraje:</label>
-        <input type="number" name="kilometraje" required />
+        <input
+          type="text"
+          name="kilometraje"
+          inputmode="numeric"
+          maxlength="10"
+          pattern="[0-9]{1,10}"
+          title="Ingrese un kilometraje de máximo 10 números"
+          required
+        />
 
         <label>Descripción:</label>
-        <textarea name="descripcion"></textarea>
+        <textarea name="descripcion" maxlength="20"></textarea>
 
         <label>URL de la imagen (opcional):</label>
-        <input type="url" name="imagen_url" placeholder="https://..." />
+        <input
+          type="url"
+          name="imagen_url"
+          maxlength="20"
+          placeholder="https://..."
+        />
 
-        <label
-          ><input type="checkbox" name="disponible" checked /> Disponible</label
-        >
+        <label>
+          <input type="checkbox" name="disponible" checked />
+          Disponible
+        </label>
 
         <button type="submit">Guardar vehículo</button>
       </form>
 
-      <p><a href="{% url 'lista_vehiculos' %}">Volver a vehículos</a></p>
+      <p>
+        <a href="{% url 'lista_vehiculos' %}">Volver a vehículos</a>
+      </p>
     </main>
   </body>
 </html>

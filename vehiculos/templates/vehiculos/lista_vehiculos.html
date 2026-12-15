@@ -50,6 +50,21 @@
         color: #d6aa55;
       }
 
+      nav form {
+        display: inline;
+      }
+
+      nav button {
+        background: #d6aa55;
+        color: #101d35;
+        border: 0;
+        border-radius: 6px;
+        padding: 8px 14px;
+        margin-left: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
       main {
         width: 90%;
         max-width: 1100px;
@@ -156,6 +171,10 @@
       <a href="{% url 'lista_vehiculos' %}">Vehículos</a>
       <a href="{% url 'crear_vehiculo' %}">Agregar vehículo</a>
       <a href="/admin/">Administración</a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesión</button>
+      </form>
     </nav>
 
     <main>
