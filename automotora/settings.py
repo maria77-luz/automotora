@@ -3,21 +3,28 @@
 Django settings for automotora project.
 """
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 
+# RUTA DEL PROYECTO
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# CARGAR VARIABLES DEL ARCHIVO .env
+load_dotenv(BASE_DIR / '.env')
 
-# SECURITY
-SECRET_KEY = 'django-insecure-=@(ls!!awxh%+!==m21j6h4+nri^4mmgbrh@d2t&tat_#4w)4b'
+# SEGURIDAD
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+
+if not SECRET_KEY:
+    raise ValueError('No se encontró DJANGO_SECRET_KEY en el archivo .env')
 
 DEBUG = True
 
 ALLOWED_HOSTS = []
 
 
-# APPLICATIONS
-
+# APLICACIONES
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -26,17 +33,14 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # Aplicación AUTOMOTORA
     'vehiculos',
 
-    # Django REST Framework
     'rest_framework',
     'rest_framework.authtoken',
 ]
 
 
 # MIDDLEWARE
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -51,8 +55,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'automotora.urls'
 
 
-# TEMPLATES
-
+# PLANTILLAS HTML
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -73,8 +76,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'automotora.wsgi.application'
 
 
-# DATABASE MYSQL
-
+# BASE DE DATOS MYSQL
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -87,8 +89,7 @@ DATABASES = {
 }
 
 
-# PASSWORD VALIDATION
-
+# VALIDACIÓN DE CONTRASEÑAS
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -105,8 +106,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# INTERNATIONALIZATION
-
+# IDIOMA Y ZONA HORARIA
 LANGUAGE_CODE = 'es-cl'
 
 TIME_ZONE = 'America/Santiago'
@@ -116,13 +116,11 @@ USE_I18N = True
 USE_TZ = True
 
 
-# STATIC FILES
-
+# ARCHIVOS ESTÁTICOS
 STATIC_URL = 'static/'
 
 
-# AUTHENTICATION AND SESSIONS
-
+# AUTENTICACIÓN Y SESIONES
 LOGIN_URL = 'login'
 
 LOGIN_REDIRECT_URL = 'lista_vehiculos'
@@ -135,7 +133,6 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 
 
 # DJANGO REST FRAMEWORK
-
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.TokenAuthentication',
@@ -146,6 +143,5 @@ REST_FRAMEWORK = {
 }
 
 
-# DEFAULT PRIMARY KEY
-
+# CLAVE PRIMARIA POR DEFECTO
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
