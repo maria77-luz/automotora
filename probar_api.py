@@ -45,3 +45,4 @@ if codigo == 201:
     auto['precio'] = 6000000
     llamar('PUT', ruta, auto, token)
     llamar('DELETE', ruta, token=token)
+    
